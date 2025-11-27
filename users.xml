@@ -5,4 +5,4 @@
       <email>john@example.com</email>
       <password>$2y$10$...hashedpassword...</password>
     </user>
-  <user><name>Nathan</name><email>nathan@gmail.com</email><password>$2y$10$leOKj3On4TIYnjODeOWcgOLcalm2p0/ItatpHWWaN2Zz2psC0uCi.</password></user><user><name>Nathaniel Joe Tabion</name><email>joenathanskie45@gmail.com</email><password>$2y$10$6PmUBYn/xB6hMQemIUYiAeeYVZnTE1Iqa5OFHAMioY38FYygl2wVW</password></user></users>
+  <user><name>Nathan</name><email>nathan@gmail.com</email><password>$2y$10$leOKj3On4TIYnjODeOWcgOLcalm2p0/ItatpHWWaN2Zz2psC0uCi.</password></user><user><name>Nathaniel Joe Tabion</name><email>joenathanskie45@gmail.com</email><password>$2y$10$6PmUBYn/xB6hMQemIUYiAeeYVZnTE1Iqa5OFHAMioY38FYygl2wVW</password></user><user><name>Dummy Account</name><email>dummy@gmail.com</email><password>$2y$10$AyRfM2hRi0QV46ZgLBNZfeq7tOL/CcavPCGVHlVDya9jAla5v5/xO</password></user></users>

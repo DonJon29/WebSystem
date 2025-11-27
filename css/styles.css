@@ -456,7 +456,7 @@ button:hover {
   background-color: #f9f9f9;
   color: #111111;
   border: 1px solid #ddd;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 6px 6px rgba(0,0,0,.5);
 }
 
 /* Summary section header styled like weather header */
@@ -533,7 +533,7 @@ button:hover {
   background: url("../images/weather-bg.jpg") no-repeat center/cover;
   color: #232323;
   border: 1px solid #ddd;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 6px 6px rgba(0,0,0,.5);
   min-height: 200px;
   position: relative;
 }
@@ -546,16 +546,17 @@ button:hover {
 
 #btnReloadWeather {
   padding: 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #000000;
   border-radius: 20px;
-  background: #eee;
-  color: #000;
+  background: #000000;
+  color: #ffffff;
   font-size: 0.9rem;
   cursor: pointer;
   transition: background-color 0.2s;
 }
 #btnReloadWeather:hover {
-  background: #ddd;
+  background: #ffffff;
+  color: #000000;
 }
 
 #weatherMessage {
@@ -643,7 +644,7 @@ button:hover {
   background: url("../images/water-bg.jpg") no-repeat center/cover;
   color: #232323;
   border: 1px solid #ddd;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  box-shadow: 0 6px 6px rgba(0,0,0,.5);
   position: relative;
   display: flex;
   align-items: center;
@@ -659,7 +660,7 @@ button:hover {
 
 #btnWater {
   padding: 6px 12px;
-  border: 1px solid #ccc;
+  border: 1px solid #000000;
   border-radius: 20px;
   background: #000000;
   color: #ffffff;
@@ -669,7 +670,6 @@ button:hover {
 }
 
 #btnWater:hover {
-  background: #ffffff;
   background: #ffffff;
   color: #000000;
 }
