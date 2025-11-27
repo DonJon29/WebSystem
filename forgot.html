@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgot Password - HydroSmart</title>
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f2f2f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #222;
+    }
+
+    .form-container {
+        background: #ffffff;
+        padding: 2rem;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 380px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.08);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 1rem;
+        font-weight: 600;
+        color: #111;
+    }
+
+    .info {
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+        line-height: 1.4rem;
+    }
+
+    .form-group {
+        text-align: left;
+        margin-bottom: 1rem;
+    }
+
+    label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: .4rem;
+        display: block;
+    }
+
+    input {
+        width: 100%;
+        padding: 0.8rem;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        background: #fafafa;
+        transition: border .2s, background .2s;
+        font-size: 1rem;
+        box-sizing: border-box;
+    }
+
+    input:focus {
+        outline: none;
+        background: #fff;
+        border-color: #555;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 0.8rem;
+        border: none;
+        border-radius: 6px;
+        margin-top: 0.5rem;
+        font-size: 1rem;
+        background: #111;
+        color: #fff;
+        cursor: pointer;
+        transition: opacity .2s, transform .1s;
+    }
+
+    .btn:hover { opacity: .85; }
+    .btn:active { transform: scale(0.98); }
+
+    .links {
+        margin-top: 1rem;
+        font-size: 0.85rem;
+    }
+
+    .links a {
+        color: #222;
+        text-decoration: none;
+    }
+
+    .links a:hover {
+        text-decoration: underline;
+    }
+
+    #status {
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        display: none;
+        color: #333;
+    }
+</style>
+</head>
+
+<body>
+<div class="form-container">
+    <h2>Forgot Password</h2>
+    <p class="info">Enter your email address. If it exists in our system, you’ll receive a password reset link.</p>
+
+    <form id="forgot-form" autocomplete="off">
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <button class="btn" type="submit">Send Reset Link</button>
+        <p id="status"></p>
+    </form>
+
+    <div class="links">
+        <a href="login.html">Back to Login</a>
+    </div>
+</div>
+
+<script>
+document.getElementById("forgot-form").addEventListener("submit", e => {
+    e.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const status = document.getElementById("status");
+
+    fetch("forgot.php", {
+        method: "POST",
+        body: new URLSearchParams({ email: email })
+    })
+    .then(res => res.json())
+    .then(data => {
+        status.style.display = "block";
+        status.textContent = data.message;
+        status.style.color = data.status === "success" ? "#111" : "#b00000";
+    })
+    .catch(() => {
+        status.style.display = "block";
+        status.textContent = "Server error. Please try again.";
+        status.style.color = "#b00000";
+    });
+});
+</script>
+
+</body>
+</html>

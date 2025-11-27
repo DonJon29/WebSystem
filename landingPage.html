@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HydroSmart - Monitor Your System</title>
+<style>
+    /* Reset & Base */
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f2f2f2;
+        color: #222;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    header {
+        background: #fff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 100;
+    }
+    nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .logo {
+        display: flex;
+        align-items: center;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #222;
+    }
+    .logo img {
+        width: 40px;
+        height: 40px;
+        margin-right: 10px;
+    }
+    .nav-links {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .nav-links li { margin-left: 2rem; }
+    .nav-links a { font-weight: bold; transition: color 0.3s; color: #222; }
+    .nav-links a:hover { color: #000; }
+
+    /* Hamburger Menu */
+    .hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; }
+    .hamburger div { width: 25px; height: 3px; background-color: #222; }
+
+    /* Hero Section */
+    main { margin-top: 80px; }
+    .hero {
+        background: #fff;
+        padding: 4rem 2rem;
+        text-align: center;
+        color: #222;
+    }
+    .hero-logo {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem;
+    }
+    .hero h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; }
+    .cta-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+    .btn {
+        background: #222;
+        color: #fff;
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: opacity 0.2s, transform 0.1s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn:active { transform: scale(0.98); }
+
+    /* Features Section */
+    .features {
+        padding: 4rem 2rem;
+        background: #f2f2f2;
+        text-align: center;
+    }
+    .features h2 { font-size: 2rem; margin-bottom: 2rem; color: #222; }
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+    .feature {
+        background: #fff;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.08);
+    }
+    .feature h3 { font-size: 1.5rem; margin-bottom: 1rem; color: #222; }
+    .feature p { color: #555; }
+
+    /* About Section */
+    .about {
+        padding: 4rem 2rem;
+        background: #fff;
+        text-align: center;
+    }
+    .about h2 { font-size: 2rem; margin-bottom: 1rem; color: #222; }
+    .about p { max-width: 600px; margin: 0 auto; color: #555; }
+
+    /* Footer */
+    footer {
+        background: #222;
+        color: #fff;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2rem; }
+        .hero p { font-size: 1rem; }
+        .cta-buttons { flex-direction: column; }
+        .nav-links { flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: #fff; display: none; }
+        .nav-links.active { display: flex; }
+        .nav-links li { margin: 1rem 0; }
+        .hamburger { display: flex; }
+    }
+</style>
+</head>
+<body>
+<header>
+    <nav>
+        <div class="logo">
+            <img src="images/logo.png" alt="HydroSmart Logo">
+            HydroSmart
+        </div>
+        <ul class="nav-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Sign Up</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <img src="images/logo.png" alt="HydroSmart Logo" class="hero-logo">
+        <h1>Monitor Your Hydroponics System</h1>
+        <p>Efficiently track and manage your hydroponic setup with real-time data and insights.</p>
+        <div class="cta-buttons">
+            <a href="login.html" class="btn">Login</a>
+            <a href="signup.html" class="btn">Sign Up</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+            <div class="feature">
+                <h3>Real-Time Monitoring</h3>
+                <p>Keep an eye on pH levels, nutrient balance, and water quality instantly.</p>
+            </div>
+            <div class="feature">
+                <h3>Automated Alerts</h3>
+                <p>Receive notifications for any issues to prevent crop loss.</p>
+            </div>
+            <div class="feature">
+                <h3>Data Analytics</h3>
+                <p>Analyze growth trends and optimize your system for better yields.</p>
+            </div>
+            <div class="feature">
+                <h3>User-Friendly Dashboard</h3>
+                <p>Intuitive interface designed for both beginners and experts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <h2>About Us</h2>
+        <p>We are dedicated to revolutionizing hydroponics with innovative technology. Contact us at info@hydroponics.com for more information.</p>
+    </section>
+</main>
+
+<footer>
+    <p>&copy; 2025 HydroSmart. All rights reserved.</p>
+</footer>
+
+<script>
+    // Mobile hamburger menu toggle
+    document.getElementById('hamburger').addEventListener('click', () => {
+        document.querySelector('.nav-links').classList.toggle('active');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HydroSmart Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #222;
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        h1 {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .back-button {
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        .back-button a {
+            text-decoration: none;
+            color: #000000;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+            text-align: left;
+            position: relative;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            display: block;
+            color: #333;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1rem;
+            background: #fafafa;
+            transition: border 0.2s, background 0.2s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            background: #fff;
+            border-color: #555;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .toggle-pass {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(0%);
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle-pass svg {
+            width: 24px;
+            height: 24px;
+            stroke: #000;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .error-message {
+            color: #b00000;
+            font-size: 0.85rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            background: #222;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .links {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+        }
+
+        .links a {
+            color: #222;
+            text-decoration: none;
+            margin: 0 0.4rem;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .form-container {
+                margin: 1rem;
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="form-container">
+        <div class="back-button">
+            <a href="landingPage.html">← Back to Page</a>
+        </div>
+        <div class="logo">
+            <img src="images/logo.png" alt="HydroSmart Logo">
+        </div>
+
+        <h1>HydroSmart</h1>
+        <h2>Sign Up</h2>
+
+        <form id="signup-form" action="register.php" method="POST" autocomplete="off" spellcheck="false">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName" required autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required autocomplete="off">
+            </div>
+
+            <div class="form-group password-wrapper">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required autocomplete="new-password">
+                <span class="toggle-pass" id="toggle-password">
+                    <svg id="eye-icon" viewBox="0 0 24 24">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </span>
+                <span id="password-error" class="error-message"></span>
+            </div>
+
+            <div class="form-group password-wrapper">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required
+                    autocomplete="new-password">
+                <span class="toggle-pass" id="toggle-confirm">
+                    <svg id="eye-icon-confirm" viewBox="0 0 24 24">
+                        <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </span>
+                <span id="confirm-error" class="error-message"></span>
+            </div>
+
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+
+        <div class="links">
+            <a href="login.html">Login</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const passwordInput = document.getElementById('password');
+            const confirmInput = document.getElementById('confirm-password');
+            const togglePass = document.getElementById('toggle-password');
+            const toggleConfirm = document.getElementById('toggle-confirm');
+
+            const eyeOpen = `<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
+            const eyeClosed = `<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>`;
+
+            togglePass.addEventListener('click', () => {
+                if (passwordInput.type === 'password') {
+                    passwordInput.type = 'text';
+                    togglePass.innerHTML = eyeClosed;
+                } else {
+                    passwordInput.type = 'password';
+                    togglePass.innerHTML = eyeOpen;
+                }
+            });
+
+            toggleConfirm.addEventListener('click', () => {
+                if (confirmInput.type === 'password') {
+                    confirmInput.type = 'text';
+                    toggleConfirm.innerHTML = eyeClosed;
+                } else {
+                    confirmInput.type = 'password';
+                    toggleConfirm.innerHTML = eyeOpen;
+                }
+            });
+
+            document.getElementById('signup-form').addEventListener('submit', (event) => {
+                event.preventDefault();
+
+                const password = passwordInput.value;
+                const confirmPassword = confirmInput.value;
+                const passwordError = document.getElementById('password-error');
+                const confirmError = document.getElementById('confirm-error');
+
+                passwordError.style.display = 'none';
+                confirmError.style.display = 'none';
+                let isValid = true;
+
+                if (password.length < 16) {
+                    passwordError.textContent = 'Password must be at least 16 characters.';
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                } else if (!/[A-Z]/.test(password)) {
+                    passwordError.textContent = 'Password must contain at least one uppercase letter.';
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                } else if (!/[!@#$%^&*]/.test(password)) {
+                    passwordError.textContent = 'Password must contain at least one special character (!@#$%^&*).';
+                    passwordError.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (password !== confirmPassword) {
+                    confirmError.textContent = 'Passwords do not match.';
+                    confirmError.style.display = 'block';
+                    isValid = false;
+                }
+
+                if (isValid) {
+                    const formData = new FormData(event.target);
+                    fetch('register.php', { method: 'POST', body: formData })
+                        .then(res => res.json())
+                        .then(data => {
+                            if (data.status === 'success') {
+                                alert(data.message);
+                                window.location.href = 'login.html';
+                            } else {
+                                alert(data.message);
+                            }
+                        })
+                        .catch(err => {
+                            console.error(err);
+                            alert('An error occurred.');
+                        });
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

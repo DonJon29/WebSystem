@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crop Profile Management</title>
+    <link rel="stylesheet" href="../css/styles3.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+    <header>
+        <div class="header-left">
+            <button id="toggleSidebar" class="hamburger" aria-label="Toggle sidebar">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+        <h1>Crop Profile</h1>
+    </header>
+
+    <div class="container">
+        <aside id="sidebar" class="sidebar-collapsed">
+            <ul>
+                <li><a href="../index.php">Home</a></li>
+                <li><a href="crop_profile.html" class="active">Crop Profile</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contacts.html">Contact</a></li>
+                <li><a href="../login.html">← Logout</a></li>
+            </ul>
+        </aside>
+
+        <main id="crop-profile-section" class="content-section">
+            <section>
+                <h2>Current Crop Management</h2>
+
+                <!-- Profile Setup -->
+                <div class="setup-controls">
+                    <div>
+                        <label for="cropName">Select Crop Type:</label>
+                        <select id="cropName">
+                            <option value="Lettuce">Lettuce (Leafy Greens)</option>
+                            <option value="Tomato">Tomato (Fruiting)</option>
+                            <option value="Basil">Basil (Herb)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="startDate">Grow Cycle Start Date:</label>
+                        <input type="date" id="startDate">
+                    </div>
+
+                    <button id="btnSaveProfile">Save Profile</button>
+                </div>
+
+                <!-- Lifecycle Tracker -->
+                <div class="stage-tracker card">
+                    <h3>Active Lifecycle Tracker</h3>
+                    <div id="currentStageInfo">
+                        <p>Current Crop: <strong id="displayCrop">—</strong></p>
+                        <p class="stage-display">
+                            Stage: <strong id="displayStage">—</strong>
+                            (<span id="displayDay">Day —</span> /
+                            <span id="displayTotalDays">Total Days —</span>)
+                        </p>
+                        <div class="optimal-conditions">
+                            <div class="card-sm"><strong>Target Temp:</strong> <span id="targetTemp">—</span></div>
+                            <div class="card-sm"><strong>Target pH:</strong> <span id="targetPH">—</span></div>
+                            <div class="card-sm"><strong>Target Light (hrs):</strong> <span id="targetLight">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <h3>Stage Definitions (Reference)</h3>
+                <p>These are the pre-defined stages and their optimal conditions for the selected crop.</p>
+                <div id="stageDefinitionContainer"></div>
+
+
+                <h3>Saved Profiles</h3>
+                <div id="profilesTableContainer"></div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Hydroponics</p>
+    </footer>
+
+    <script src="../js/buttons.js"></script>
+    <script src="../js/crop_profile.js"></script>
+</body>
+
+</html>

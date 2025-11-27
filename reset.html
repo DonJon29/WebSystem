@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - HydroSmart</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #222;
+        }
+
+        .form-container {
+            background: #ffffff;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #111;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: .4rem;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            background: #fafafa;
+            transition: border .2s, background .2s;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            background: #fff;
+            border-color: #555;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+            background: #111;
+            color: #fff;
+            cursor: pointer;
+            transition: opacity .2s, transform .1s;
+        }
+
+        .btn:hover {
+            opacity: .85;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        #status {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            display: none;
+        }
+
+        .links {
+            margin-top: 1rem;
+        }
+
+        .links a {
+            color: #222;
+            font-size: 0.85rem;
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-container">
+        <h2>Reset Password</h2>
+
+        <p style="color:#555; font-size:0.9rem;">
+            Enter your new password below.
+        </p>
+
+        <form id="resetForm" class="auth-form">
+            <h2>Reset Password</h2>
+
+            <div class="input-group">
+                <label for="email">Enter your email</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <button type="submit" class="auth-btn">Send Reset Link</button>
+
+            <p class="back-link">
+                <a href="login.html">Back to Login</a>
+            </p>
+        </form>
+
+        <div class="links">
+            <a href="login.html">Return to Login</a>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const resetForm = document.getElementById("resetForm");
+
+            resetForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+
+                const email = document.getElementById("email").value.trim();
+
+                if (!email) {
+                    alert("Please enter your email.");
+                    return;
+                }
+
+                alert("A reset link has been sent to: " + email);
+
+                resetForm.reset();
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

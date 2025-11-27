@@ -1,0 +1,711 @@
+/* ===========================
+   Base / Reset
+=========================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Poppins", sans-serif;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+/* ===========================
+   Header
+=========================== */
+header {
+  background: #000000;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  height: 50px;
+  border-bottom: 1px solid #333333;
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+}
+
+header h1 {
+  font-family: "Yeseva One", cursive;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+/* ===========================
+   Navigation Links
+=========================== */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  align-items: center;
+}
+
+.nav-links button {
+  background: #111111;
+  border: #000000;
+  padding: 5px 12px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #ffffff;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.nav-links button:hover {
+  background: #ffffff;
+  color: #111111;
+  border-color: #111111;
+}
+
+.nav-links li button {
+  height: 40px;
+  padding: 0 15px;
+}
+
+/* Notification Icon */
+#btnNotifications {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 40px; width: 40px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #ffffff;
+  border-radius: 6px;
+  margin-right: 5px;
+  transition: background-color 0.2s;
+}
+#btnNotifications:hover {
+  background-color: #333333;
+}
+
+/* ===========================
+   Container
+=========================== */
+.container {
+  display: flex;
+  position: fixed;
+  top: 60px;
+  bottom: 60px;
+  left: 0; right: 0;
+  overflow: auto;
+  padding: 20px;
+  z-index: 800;
+}
+
+/* ===========================
+   Sidebar
+=========================== */
+aside {
+  width: 0;
+  transition: width 0.3s ease;
+}
+       #sidebar ul li a.logout-link {
+            color: #FF6347; /* Tomato color for distinction */
+            font-weight: bold;
+        }
+        #sidebar ul li a.logout-link:hover {
+            background-color: #ffe0d5; /* Light pink background on hover */
+            text-decoration: none;
+        }
+
+.sidebar-visible {
+  width: 200px;
+}
+
+aside#sidebar {
+  position: fixed;
+  top: 50px;
+  left: 0;
+  width: 180px;
+  height: calc(100% - 90px);
+  background-color: #ffffff;
+  padding: 1rem;
+  overflow-y: auto;
+  border-right: 1px solid #ddd;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 900;
+}
+aside#sidebar.sidebar-visible { transform: translateX(0); }
+
+aside#sidebar ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+aside#sidebar li {
+  border-bottom: 1px solid #eee;
+}
+aside#sidebar li a {
+  display: block;
+  padding: 10px;
+  color: #111111;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+aside#sidebar li a:hover {
+  text-decoration: underline;
+}
+
+aside li a.active,
+aside li a:hover {
+  background: #e6e6e6;
+  font-weight: 600;
+}
+
+/* ===========================
+   Hamburger Icon
+=========================== */
+#toggleSidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+#toggleSidebar span {
+  display: block;
+  height: 4px;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+#toggleSidebar.active span:nth-child(1) {
+  transform: rotate(45deg) translateY(12.5px);
+}
+
+#toggleSidebar.active span:nth-child(2) {
+  opacity: 0;
+}
+
+#toggleSidebar.active span:nth-child(3) {
+  transform: rotate(-45deg) translateY(-12.5px);
+}
+
+/* ===========================
+   Main Content
+=========================== */
+main.page {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: auto;
+  z-index: 800;
+}
+
+.content-section {
+  flex: 1;
+  min-width: 0;
+  padding: 20px;
+  overflow-wrap: break-word;
+}
+
+.hidden { display: none; }
+
+/* ===========================
+   Tables
+=========================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  background-color: #ffffff;
+}
+th, td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: center;
+}
+th {
+  background-color: #f0f0f0;
+  color: #111111;
+}
+
+/* ===========================
+   Charts
+=========================== */
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.chart-header label {
+  font-weight: 600;
+  margin-right: 8px;
+}
+.chart-controls select {
+  margin: 0 10px;
+  padding: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  color: #111111;
+}
+canvas {
+  background-color: #fafafa;
+  border: 1px solid #ddd;
+  max-width: 100%;
+}
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 300px;
+  color: #666;
+  font-size: 16px;
+  background: #f9f9f9;
+  border-radius: 6px;
+}
+#chartStatus {
+  color: #666;
+  margin-left: 8px;
+}
+
+/* ===========================
+   Buttons
+=========================== */
+button {
+  margin: 1rem 0;
+  padding: 6px 12px;
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+button:hover {
+  background-color: #f0f0f0;
+  border-color: #999999;
+}
+
+/* ===========================
+   Radio Group
+=========================== */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 0.8rem;
+  justify-content: center;
+  align-items: center;
+  max-width: 600px;
+  margin: 1rem auto;
+}
+.radio-group label {
+  display: flex;
+  align-items: center;
+  color: #111111;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+.radio-group input[type="radio"] {
+  appearance: none;
+  width: 14px; height: 14px;
+  margin-right: 0.4rem;
+  border: 1px solid #666;
+  border-radius: 50%;
+  cursor: pointer;
+  background-color: white;
+}
+.radio-group input[type="radio"]:checked {
+  background-color: #111111;
+  border-color: #111111;
+}
+.radio-group input[type="radio"]:checked+span {
+  font-weight: 600;
+}
+
+/* ===========================
+   Dropdown
+=========================== */
+#parameterSelector {
+  padding: 0.5rem;
+  font-size: 0.9rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #ffffff;
+  color: #111111;
+}
+
+/* ===========================
+   Notification Dropdown
+=========================== */
+.notification-wrapper {
+  position: relative; /* anchor for dropdown */
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%; /* directly below the bell */
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 0;
+  width: 220px;
+  z-index: 1000;
+}
+
+.dropdown li {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+
+.dropdown li:last-child {
+  border-bottom: none;
+}
+
+.dropdown li a {
+  text-decoration: none;
+  color: #000;
+}
+
+.dropdown li a:hover {
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+.badge {
+  background: red;
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 2px 6px;
+  border-radius: 50%;
+  margin-left: 4px;
+}
+.unread {
+  font-weight: 600;
+  background-color: #f0f0f0;
+}
+
+/* ===========================
+   Summary Boxes & Cards
+=========================== */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.summary-box {
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+.summary-box h3 {
+  margin-top: 0;
+  font-size: 1rem;
+  color: #111111;
+}
+
+.summary-box ul {
+  padding-left: 1rem;
+}
+
+.summary-box li {
+  margin-bottom: 0.5rem;
+}
+
+/* Home summary section with background image + fallback */
+.home-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* smaller cards */
+  gap: 12px;
+  margin-top: 12px;
+  min-height: 200px;
+
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 20px;
+
+  background-image: url("../images/summary-bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+  background-color: #f9f9f9;
+  color: #111111;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* Summary section header styled like weather header */
+.summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  grid-column: 1 / -1;   /* span full grid width */
+  margin-bottom: 12px;
+  padding: 8px 0;        /* top & bottom spacing */
+}
+
+.summary-header h2 {
+  margin: 0;
+  padding: 8px 0;        /* top & bottom spacing */
+  font-size: 1.6rem;     /* match weather forecast heading size */
+  font-weight: 700;
+  color: #232323;        /* same color as weather header */
+}
+
+.home-summary .card {
+  justify-content: center;
+  text-align: center;
+  padding: 6px;              /* reduced padding */
+  border-radius: 6px;        /* tighter corners */
+  background: rgba(255, 255, 255, 0.5); /* semi-transparent so bg shows */
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05); /* lighter shadow */
+}
+
+.home-summary .card h3 {
+  margin-top: 0;
+  font-size: 1rem;        /* smaller heading text */
+  font-weight: 600;
+}
+
+.home-summary .card div {
+  font-size: 14px;           /* smaller main value */
+  font-weight: 700;
+}
+
+.homeUpdated-wrapper {
+  display: flex;              /* allows alignment control */
+  justify-content: flex-start; /* or center/right if you prefer */
+  margin-top: 12px;
+}
+
+#homeUpdated {
+  background-color: rgba(255, 255, 255, 0.5);
+  color: #000000;
+  font-size: 13px;
+  border-radius: 10px;
+  padding: 6px 10px;
+  white-space: nowrap;        /* keep text on one line */
+  margin: 0;                  /* remove default <p> margins */
+}
+
+.update-label {
+  font-weight: 600;
+  margin-right: 4px;          /* spacing before time */
+}
+
+.update-time {
+  font-weight: 400;
+  color: #555;
+}
+
+/* ===========================
+   Weather Section
+=========================== */
+#weatherUpdate {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 20px;
+  background: url("../images/weather-bg.jpg") no-repeat center/cover;
+  color: #232323;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  min-height: 200px;
+  position: relative;
+}
+
+.weather-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#btnReloadWeather {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: #eee;
+  color: #000;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+#btnReloadWeather:hover {
+  background: #ddd;
+}
+
+#weatherMessage {
+  margin: 0;
+  font-weight: 500;
+}
+
+.forecast-label {
+  font-size: 14px;
+  font-weight: 600;
+}
+.forecast-date {
+  font-size: 12px;
+  color: #555;
+}
+.forecast-temp {
+  font-size: 13px;
+  margin-top: 4px;
+}
+.forecast-day.today-highlight {
+  border: 2px solid #333;
+  background-color: #eee;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 12px;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.forecast-day {
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.forecast-day img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 6px;
+}
+
+.forecast-day span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #111111;
+}
+
+/* ===========================
+   Loader Spinner
+=========================== */
+.loader {
+  border: 4px solid #f3f3f3; /* light gray */
+  border-top: 4px solid #000000; /* black spinner */
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  animation: spin 1s linear infinite;
+  margin: 10px auto; /* center horizontally */
+}
+
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+/* ===========================
+   Alerts
+=========================== */
+#waterAlert {
+  margin-bottom: 20px;
+  padding: 16px;
+  border-radius: 20px;
+  background: url("../images/water-bg.jpg") no-repeat center/cover;
+  color: #232323;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#waterMessage {
+  margin: 0 0 12px 0;
+  font-weight: 600;
+  flex: content;
+}
+
+#btnWater {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+#btnWater:hover {
+  background: #ffffff;
+  background: #ffffff;
+  color: #000000;
+}
+
+/* ===========================
+   Footer
+=========================== */
+footer {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000000;
+  border-top: 1px solid #333333;
+  font-size: 0.8rem;
+  color: #ffffff;
+  z-index: 1000;
+  text-align: center;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    padding: 10px;
+  }
+  aside#sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+}
