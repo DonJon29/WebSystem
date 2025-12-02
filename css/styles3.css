@@ -156,10 +156,9 @@ aside#sidebar li a.active {
 .content-section {
   flex: 1;
   min-width: 0;
-  background: #ffffff;
+  background: transparent;
   border-radius: 8px;
   padding: 20px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
   overflow-wrap: break-word;
 }
 
