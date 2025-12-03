@@ -230,7 +230,7 @@
             clearFields();
             window.addEventListener("pageshow", e => e.persisted && clearFields());
 
-            // SVG paths
+            // SVG paths for password toggle
             const eyeOpen = `<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
             const eyeClosed = `<svg viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><line x1="4" y1="4" x2="20" y2="20"/></svg>`;
 
@@ -248,19 +248,33 @@
             // Form submit
             document.getElementById("login-form").addEventListener("submit", e => {
                 e.preventDefault();
+                
+                // Disable button to prevent double-submission
+                const submitButton = e.target.querySelector('.btn');
+                submitButton.disabled = true;
+
                 const data = new FormData(e.target);
                 fetch("login.php", { method: "POST", body: data })
                     .then(r => r.json())
                     .then(res => {
+                        submitButton.disabled = false; // Re-enable button
+
                         if (res.status === "success") {
+                            // ⭐ CRITICAL POST-LOGIN FIX: Replace the login page in the browser history
+                            // This prevents the user from using the browser's "Back" button to return here.
+                            history.replaceState(null, document.title, "index.php");
+
+                            errorMsg.style.display = "none";
+                            // Redirect to the dashboard
                             window.location.href = "index.php";
                         } else {
-                            errorMsg.textContent = res.message || "Login failed.";
+                            errorMsg.textContent = res.message || "Invalid credentials.";
                             errorMsg.style.display = "block";
-                            pass.value = "";
+                            pass.value = ""; // Clear password field on failure
                         }
                     })
                     .catch(() => {
+                        submitButton.disabled = false; // Re-enable button
                         errorMsg.textContent = "Server error. Try again.";
                         errorMsg.style.display = "block";
                     });

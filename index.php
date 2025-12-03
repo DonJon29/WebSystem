@@ -1,16 +1,17 @@
 <?php
-
 session_start();
 
-header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
-header('Cache-Control: post-check=0, pre-check=0', false);
-header('Pragma: no-cache');
-header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
-
+// --- CRITICAL SECURITY CHECK: Redirect unauthenticated users to the login page ---
 if (!isset($_SESSION['user'])) {
     header('Location: login.html');
     exit;
 }
+
+// Security headers to prevent the browser from caching the page.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+header('Cache-Control: post-check=0, pre-check=0', false);
+header('Pragma: no-cache');
+header('Expires: Sat, 26 Jul 1997 05:00:00 GMT');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,7 +20,7 @@ if (!isset($_SESSION['user'])) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HydroSmart Hydroponics</title>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css" /> 
     <link href="https://fonts.googleapis.com/css2?family=Yeseva+One&display=swap" rel="stylesheet" />
     <style>
         #sidebar ul li a.logout-link {
@@ -204,6 +205,22 @@ if (!isset($_SESSION['user'])) {
         <p>&copy; 2025 Hydroponics</p>
     </footer>
     <script>
+        // CRITICAL SECURITY SCRIPTS FIRST
+        
+        // ⭐ CRITICAL BFCache FIX: Forces a full reload if the page is loaded from cache.
+        // This ensures the PHP session check always runs, defeating the 'Forward' button after logout.
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                console.log('BFCache detected! Forcing server reload.'); 
+                window.location.href = 'index.php';
+            }
+        });
+        
+        // Safety net to ensure the current dashboard page is not backward-linkable to the login form.
+        // This acts as a backup for the primary fix located in login.html.
+        history.replaceState(null, document.title, location.pathname);
+
+
         document.addEventListener("DOMContentLoaded", () => {
             const btnWater = document.getElementById("btnWater");
             const waterAlert = document.getElementById("waterAlert");
@@ -234,11 +251,18 @@ if (!isset($_SESSION['user'])) {
                 btnLogout.addEventListener("click", (e) => {
                     e.preventDefault();
                     if (confirm("Are you sure you want to log out?")) {
+                        // Use fetch to call the secure logout script
                         fetch('logout.php')
                             .then(response => response.json())
                             .then(data => {
                                 alert(data.message);
-                                window.location.href = 'landingPage.html';
+                                
+                                // ⭐ POST-LOGOUT FIX: Replace the secure dashboard history entry
+                                // This prevents the user from hitting the 'forward' button back to the dashboard.
+                                history.replaceState(null, null, 'landingPage.html');
+                                
+                                // Now redirect to the public page
+                                window.location.href = 'landingPage.html'; 
                             })
                             .catch(error => {
                                 console.error('Error during logout:', error);
@@ -246,16 +270,6 @@ if (!isset($_SESSION['user'])) {
                             });
                     }
                 });
-            }
-        });
-
-        // CLIENT-SIDE ANTI-CACHE / BACK BUTTON FIX
-        // This runs if the page is loaded from the browser's BFCache (Back/Forward Cache)
-        window.addEventListener('pageshow', function (event) {
-            if (event.persisted) {
-                // If persisted is true, the PHP session check was bypassed by the browser cache.
-                // Force a full server request to index.php, which will trigger the PHP session check.
-                window.location.href = 'index.php';
             }
         });
     </script>
